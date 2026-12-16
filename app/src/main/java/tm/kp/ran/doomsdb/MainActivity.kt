@@ -96,7 +96,7 @@ class MainActivity : ComponentActivity() {
 
 
                     scope.launch {
-                     result=   db.avengersdao().getASP(Aname)
+                     result=   db.avengersdao().getASP(Aname) ?: "Not found"
                     }
 
             }) {
