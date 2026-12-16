@@ -10,6 +10,12 @@ interface AvengersDAO {
     @Insert
     suspend fun insertNewAvengers(avengers: Avengers) // paused and resume // co routine
 
-    @Query("SELECT * FROM Avengers")  // read every row from the Avengers table
+
+    @Query("select AvengerSP from Avengers where AvengerName = :avName")
+    suspend fun getASP(avName: String): String?   // ? = can be null when no Avenger has that name
+
+
+    @Query("SELECT * FROM Avengers")
     suspend fun getAllAvengers(): List<Avengers>
+
 }
